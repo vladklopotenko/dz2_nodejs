@@ -1,0 +1,20 @@
+<h1>Оголошення</h1>
+
+<form>
+  <input name="search" value="<%= search %>">
+  <select name="sort">
+    <option value="newest">Нові</option>
+    <option value="oldest">Старі</option>
+  </select>
+  <button>Знайти</button>
+</form>
+
+<a href="/announcements">Додати</a>
+
+<% announcements.forEach(a => { %>
+<div>
+<h3><%= a.title %></h3>
+<p><%= a.description.substring(0,100) %></p>
+<a href="/announcements/<%= a.id %>">Детальніше</a>
+</div>
+<% }) %>

@@ -1,0 +1,12 @@
+<h1><%= announcement.title %></h1>
+<p><%= announcement.description %></p>
+
+<button id="delete-btn">Видалити</button>
+
+<script>
+document.getElementById('delete-btn').onclick = async () => {
+  if (!confirm('Видалити?')) return;
+  const res = await fetch('/announcements/<%= announcement.id %>', { method: 'DELETE' });
+  if (res.ok) window.location.href = '/';
+};
+</script>
